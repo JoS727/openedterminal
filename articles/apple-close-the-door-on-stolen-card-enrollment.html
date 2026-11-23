@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple, Close the Door on Stolen-Card Enrollment | OpenedTerminal</title>
+<meta name="description" content="Discovery 001 examines fraudulent wallet enrollment and proposes an issuer-originated standard with device-bound approval and complete revocation.">
+<meta name="author" content="Joss">
+<link rel="canonical" href="https://openedterminal.pages.dev/articles/apple-close-the-door-on-stolen-card-enrollment">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenedTerminal">
+<meta property="og:title" content="Apple, Close the Door on Stolen-Card Enrollment">
+<meta property="og:description" content="Discovery 001 examines fraudulent wallet enrollment and proposes an issuer-originated standard with device-bound approval and complete revocation.">
+<meta property="og:url" content="https://openedterminal.pages.dev/articles/apple-close-the-door-on-stolen-card-enrollment">
+<meta property="article:published_time" content="2026-11-22">
+<meta property="article:modified_time" content="2026-11-22">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}
+.eyebrow{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.article-header{margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.article-header h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;max-width:22ch}
+.subtitle{font-size:1.25rem;color:#c4c4ca;margin:18px 0}
+.byline{color:var(--text);margin:18px 0 10px}
+.publication,.breadcrumb{color:#a1a1aa}
+.publication{font-family:var(--font-mono);font-size:.8rem;line-height:1.8;margin-bottom:0}
+.editorial-content h2{scroll-margin-top:24px;line-height:1.3}
+.editorial-content li>a{overflow-wrap:anywhere}
+.footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+@media(max-width:640px){.article-header h1{font-size:2rem}.subtitle{font-size:1.1rem}.container{padding:24px 18px}.editorial-content ul,.editorial-content ol{padding-left:22px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Apple, Close the Door on Stolen-Card Enrollment", "alternativeHeadline": "Apple Pay’s enrollment gap", "description": "Discovery 001 examines fraudulent wallet enrollment and proposes an issuer-originated standard with device-bound approval and complete revocation.", "author": {"@type": "Person", "name": "Joss", "url": "https://openedterminal.pages.dev/articles/joseph-calitoy-tech-blogger"}, "dateCreated": "2026-10-20", "datePublished": "2026-11-22", "dateModified": "2026-11-22", "mainEntityOfPage": "https://openedterminal.pages.dev/articles/apple-close-the-door-on-stolen-card-enrollment", "url": "https://openedterminal.pages.dev/articles/apple-close-the-door-on-stolen-card-enrollment", "articleSection": "Security", "isPartOf": {"@type": "CreativeWorkSeries", "name": "OpenedTerminal Discovery"}, "publisher": {"@type": "Organization", "name": "OpenedTerminal", "url": "https://openedterminal.pages.dev"}}</script>
+</head>
+<body>
+<main class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">OpenedTerminal</a> / <a href="/category/security/">Security</a> / Discovery 001</nav>
+<article>
+<header class="article-header">
+<p class="eyebrow">Discovery 001</p>
+<h1>Apple, Close the Door on Stolen-Card Enrollment</h1>
+<p class="subtitle">Apple Pay’s enrollment gap</p>
+<p class="byline">By <a href="/articles/joseph-calitoy-tech-blogger.html">Joss</a> | OpenedTerminal</p>
+<p class="publication">Written <time datetime="2026-10-20">October 20, 2026</time> · Published <time datetime="2026-11-22">November 22, 2026</time><br>Research and editorial</p>
+</header>
+<section class="editorial-content" id="original-report" aria-label="Discovery 001 report">
+<h2 id="executive-summary">Executive summary</h2>
+<p>Apple Pay’s payment protections do not independently establish that the person enrolling a card has authority to use it. Industry guidance explicitly distinguishes device authentication from cardholder identity and identifies an advantage in enrollment initiated through an authenticated banking app. <a href="https://www.uspaymentsforum.org/wp-content/uploads/2025/08/USPF_MTPWC-Leading-Practices-for-Securing-Mobile-and-Contactless-Payments_WP.pdf">1</a></p>
+<p>A U.S. prosecution involved <strong>477 compromised accounts and more than $1.5 million in fraudulent Apple Pay purchases</strong>. Santander separately reported <strong>over £1.8 million stolen through digital-wallet scams in Q2 2025</strong>, with claims up more than 70% from Q1. These are different populations and must not be combined. <a href="https://www.justice.gov/usao-mdfl/pr/miramar-man-sentenced-five-years-participating-15-million-apple-pay-fraud-conspiracy">2</a> <a href="https://www.santander.co.uk/about-santander/media-centre/press-releases/the-santander-quarterly-scamtracker-reveals-more-than-0">3</a></p>
+<p><strong>OpenedTerminal’s recommendation:</strong> require issuer-originated enrollment with explicit approval of the destination device, strong recovery controls, and immediate credential revocation. Publish comparative results so the public can judge whether alternative routes offer equivalent protection.</p>
+<h2 id="apple-secure-the-permission-to-pay">Apple, secure the permission to pay</h2>
+<p>By Joss, computer engineer and founder of OpenedTerminal</p>
+<p>A thief can authenticate their own phone perfectly. That does not give them permission to spend your money.</p>
+<p>That is the question I want Apple and its banking partners to answer. When a stolen card becomes an approved wallet credential, the system has already made the decision that matters. Protecting the transaction afterward cannot undo it.</p>
+<p>Encryption matters. Tokenization matters. Biometrics matter. Their value makes it even more important to be precise about what they prove. A securely processed fraudulent payment is still fraudulent.</p>
+<p>My criticism is about the standard required before a device receives spending authority. Apple should require a verified relationship with the card issuer and approval tied to the exact device being enrolled. Banks should make that authorization clear enough that it cannot be casually confused with stopping fraud or securing an account.</p>
+<p>Blocking a device is useful friction. Against an attacker able to replace that device, it is an incomplete answer. The system must protect the authorization itself and recognize related abuse across enrollment attempts.</p>
+<p>I am launching OpenedTerminal to investigate these gaps and propose fixes that can be tested. Criticism earns its place when it identifies what failed, who can change it, and what result would count as improvement.</p>
+<p>This is Discovery 001: our first investigation in that series. The underlying fraud pattern has already been documented by others. The contribution here is to connect the evidence to an enforceable enrollment standard and a public test of whether it works.</p>
+<h2 id="where-the-trust-decision-happens">Where the trust decision happens</h2>
+<p><strong>Enrollment</strong> is the process that authorizes a wallet to use a card. <strong>Tokenization</strong> replaces the card number with a payment credential. <strong>Device authentication</strong> checks whether the person using the phone satisfies its configured unlock or payment requirements.</p>
+<p>Those are different jobs. The U.S. Payments Forum states that biometrics do not independently establish cardholder identity. It explains why a fraudster’s biometric check can succeed after stolen credentials have been enrolled. Its guidance also favors removing knowledge-based authentication where possible. <a href="https://www.uspaymentsforum.org/wp-content/uploads/2025/08/USPF_MTPWC-Leading-Practices-for-Securing-Mobile-and-Contactless-Payments_WP.pdf">1</a></p>
+<p>The policy question is therefore whether the enrollment process reliably establishes the cardholder’s permission before issuing a credential. Making the final purchase technically secure does not answer that question.</p>
+<h2 id="what-the-public-record-establishes">What the public record establishes</h2>
+<p><strong>A prosecuted Apple Pay operation.</strong> In December 2019, the U.S. Department of Justice reported a conspiracy that connected at least 477 compromised credit-card accounts to Apple Pay. One defendant was associated with more than 1,800 fraudulent transactions; the group made more than $1.5 million in fraudulent purchases. This establishes organized abuse, not its current overall frequency. <a href="https://www.justice.gov/usao-mdfl/pr/miramar-man-sentenced-five-years-participating-15-million-apple-pay-fraud-conspiracy">2</a></p>
+<p><strong>Recent bank-reported harm.</strong> Santander said digital-wallet scam claims increased more than 70% in Q2 2025 compared with Q1, with more than £1.8 million reported stolen. Its release describes phishing that enables card enrollment on another wallet. The reporting covers multiple wallets; its methodological note describes claims through June 27 and does not establish final losses after refunds. <a href="https://www.santander.co.uk/about-santander/media-centre/press-releases/the-santander-quarterly-scamtracker-reveals-more-than-0">3</a></p>
+<p><strong>Broader contactless context.</strong> UK Finance reported £46.8 million in contactless fraud for 2025, up 8%. That category includes physical cards and mobile devices, so assigning it to Apple Pay would be wrong. <a href="https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Annual%20Fraud%20Report%202026.pdf">9</a></p>
+<p>These figures should remain separate. No combined total or Apple Pay fraud-rate estimate is justified.</p>
+<h2 id="independent-experiments-expose-failures-beyond-enrollment">Independent experiments expose failures beyond enrollment</h2>
+<p>The 2024 USENIX paper <em>In Wallet We Trust</em> tested selected banks and Apple Pay, Google Pay and PayPal. Researchers used their own cards and accounts to demonstrate authentication, authorization and access-control weaknesses.</p>
+<p>Its locked-card table reports successful wallet payments for three of six issuer configurations, including amounts above $500. This was a selected experimental sample—not a claim that half of all banks were vulnerable.</p>
+<p>The authors reported disclosures in April 2023 and follow-ups in February 2024. At publication they reported no response from Apple, while several banks reported mitigation and Google described work with banks. The paper does not establish that every tested weakness remains exploitable today. <a href="https://www.usenix.org/system/files/usenixsecurity24-anwar.pdf">4</a></p>
+<p>The practical implication is to test the entire credential lifecycle: enrollment, adding devices, card replacement, locking, and revocation.</p>
+<h2 id="a-longstanding-problem-deserves-measurable-progress">A longstanding problem deserves measurable progress</h2>
+<p>A January 2015 article by payments specialist Cherian Abraham, hosted by Experian, described stolen identities defeating enrollment checks without breaking Touch ID or payment encryption. The much-repeated 6% fraud figure in that account concerned one unnamed issuer. It is not a current systemwide rate. <a href="https://www.experian.com/blogs/insights/is-there-fraud-in-apple-pay/">8</a></p>
+<p>In 2026 the UK Home Office described digital-wallet scams involving victims deceived into authorizing enrollment on criminals’ devices. It also acknowledged evidence gaps about scale and causal drivers. <a href="https://www.gov.uk/government/calls-for-evidence/unauthorised-fraud-in-the-uk/unauthorised-fraud-in-the-uk-call-for-evidence">10</a></p>
+<p>This history supports demanding progress against a recurring category of abuse. It does not establish that one unchanged software vulnerability has survived throughout that period.</p>
+<h2 id="apple-and-banks-must-answer-for-the-system-together">Apple and banks must answer for the system together</h2>
+<p>The FCA and PSR’s 2025 report recorded stakeholder concerns about a mismatch between wallet providers’ control and issuers’ liability. It also said the evidence was insufficient to establish the alleged effect on fraud-prevention incentives. That is a reason to investigate the arrangement, not proof that Apple deliberately tolerates fraud. <a href="https://www.fca.org.uk/publication/feedback/fs25-1.pdf">5</a></p>
+<p>Apple describes account and device risk signals, issuer feedback, device flagging and more than $1 billion in prevented partner fraud losses. The cited page does not supply sufficient methodology or comparative enrollment rates to independently evaluate that total. Apple has defenses; whether its enrollment standard is adequate remains the relevant question. <a href="https://applepaypartners.apple.com/issuers/fraud-protection-for-issuers">7</a></p>
+<p>Apple’s documentation also describes in-app provisioning as a requirement for participating issuers. The existing bank-app route establishes technical feasibility. Our proposal would make issuer-originated enrollment the required customer route, with stronger authorization requirements. <a href="https://applepaypartners.apple.com/issuers/features/in-app-provisioning">6</a></p>
+<h2 id="the-openedterminal-enrollment-standard">The OpenedTerminal enrollment standard</h2>
+<p>The following is a proposed policy and engineering standard, not a description of Apple’s current implementation.</p>
+<ol>
+<li><strong>Begin with the issuer.</strong> Start enrollment in an authenticated banking service. Offer an accessible, equivalently secure issuer-operated route for customers without a suitable app.</li>
+<li><strong>Bind approval to the destination device.</strong> Present the device and action clearly. Make authorization single-use, short-lived, and unusable for a different enrollment.</li>
+<li><strong>Prevent weaker fallback.</strong> Do not let stolen personal details or an SMS code alone bypass the stronger path. Recovery must meet the same security objective.</li>
+<li><strong>Treat account changes as relevant risk.</strong> Recent password recovery, new contact details, or a newly trusted device should trigger proportionate additional verification.</li>
+<li><strong>Authorize additional devices explicitly.</strong> Approval for one wallet should not silently become permission for unrelated devices.</li>
+<li><strong>Make revocation complete and usable.</strong> Show customers each authorized wallet credential. Provide individual revocation and an emergency wallet freeze; handle compromised credentials safely during card replacement.</li>
+<li><strong>Detect related abuse.</strong> Correlate relevant enrollment risk across devices, accounts and issuers, with defined retention limits and an appeal path for legitimate customers.</li>
+<li><strong>Measure the outcome.</strong> Publish unauthorized enrollment, resulting loss, revocation time and legitimate-customer rejection metrics by enrollment route.</li>
+</ol>
+<p>Bank-first is not fraud-proof. Compromised banking accounts and manipulated approvals remain threats. A Wallet-initiated flow that securely redirects to equivalent issuer verification could potentially provide comparable protection. The first screen alone is not the security property; verified, device-bound permission is.</p>
+<p>Our preferred rule is issuer-originated enrollment because it creates a clear starting point and accountability boundary. If Apple proposes an alternative, it should demonstrate equivalent results.</p>
+<h2 id="a-practical-path-from-proposal-to-proof">A practical path from proposal to proof</h2>
+<p><strong>Define the baseline.</strong> Apple, networks and issuers should agree on what counts as unauthorized enrollment, separate it from device theft and purchase disputes, and retain comparable observation windows.</p>
+<p><strong>Pilot the stronger route.</strong> Compare issuer-originated enrollment with existing routes using matched risk groups or a defensible phased rollout. Track account age, device age, recovery events and geography; a raw before-and-after decline cannot establish causation.</p>
+<p><strong>Test failure and recovery.</strong> Independent assessors should test enrollment, adding devices, compromised-account recovery, card replacement and revocation. Testing should use authorized accounts and avoid exposing customer data.</p>
+<p><strong>Roll out against published acceptance criteria.</strong> Set thresholds before evaluating results. Include fraud prevention, enrollment completion, false rejection, accessibility and support burden. Publish aggregated findings without revealing controls that would aid evasion.</p>
+<p><strong>Keep ownership explicit.</strong> Apple owns platform requirements and device signals; issuers own customer verification and approval; networks support credential lifecycle controls. Customers need one effective reporting route even when remediation spans all three.</p>
+<h2 id="the-data-apple-should-disclose">The data Apple should disclose</h2>
+<p>The decisive missing comparison is unauthorized enrollment by route, measured on equivalent populations.</p>
+<ul>
+<li><strong>Unauthorized enrollments per 100,000 completed enrollments:</strong> distinguish manual Wallet entry, issuer-app initiation and other supported routes.</li>
+<li><strong>Fraud loss per enrollment cohort:</strong> use a fixed follow-up window and distinguish gross losses from amounts recovered or reimbursed.</li>
+<li><strong>Verification outcomes:</strong> separate banking-app approvals, SMS, email, calls and account recovery.</li>
+<li><strong>Repeat abuse after intervention:</strong> measure related fraudulent enrollment after a device or credential is flagged.</li>
+<li><strong>Time to revoke:</strong> report median and tail response times after confirmed fraud.</li>
+<li><strong>Customer access:</strong> report legitimate rejection, appeal outcomes and completion rates.</li>
+</ul>
+<p>No public evidence reviewed here establishes the fraud reduction that this exact proposed package would deliver. That missing measurement is part of the demand—not a license to invent a percentage.</p>
+<h2 id="what-this-investigation-does-not-claim">What this investigation does not claim</h2>
+<p>This report does not establish that Apple Pay is the number-one tool used by identity thieves, that Apple has no interest in security, or that bank-first enrollment would eliminate fraud. It does not attribute all contactless losses to Apple, extrapolate one bank’s claims across the market, or describe historical experiments as current exploit confirmations.</p>
+<p>The case for change stands on narrower, stronger grounds: fraudulent enrollment is documented; device authentication does not independently establish cardholder authority; issuer-originated enrollment already exists; and comparative effectiveness should be transparent.</p>
+<h2 id="an-open-challenge-to-apple">An open challenge to Apple</h2>
+<p>Apple: show the enrollment outcomes. Explain why each permitted route deserves to issue spending authority, what happens when it fails, and how quickly a victim can revoke that authority.</p>
+<p>Banks: demonstrate that recovery and fallback checks are as strong as the advertised enrollment experience.</p>
+<p>My purpose with OpenedTerminal is to turn technical criticism into work that can be acted on. I want readers to understand the problem, companies to answer the evidence, and proposed fixes to survive testing.</p>
+<p>A thief’s successful Face ID check is not the cardholder’s permission. Design the enrollment standard around that distinction.</p>
+<h2 id="sources-and-editorial-method">Sources and editorial method</h2>
+<p>This investigation synthesizes public material reviewed through October 20, 2026. It includes no original penetration test, representative fraud survey, or new disclosure to Apple. Recommendations are OpenedTerminal’s analysis. Historical findings retain their original dates; source publication dates are not event dates.</p>
+<ol>
+<li><a href="https://www.uspaymentsforum.org/wp-content/uploads/2025/08/USPF_MTPWC-Leading-Practices-for-Securing-Mobile-and-Contactless-Payments_WP.pdf">U.S. Payments Forum — Leading Practices (2025)</a> — Device biometrics do not independently establish cardholder identity; issuer-app enrollment begins in a higher-assurance session.</li>
+<li><a href="https://www.justice.gov/usao-mdfl/pr/miramar-man-sentenced-five-years-participating-15-million-apple-pay-fraud-conspiracy">U.S. DOJ — Apple Pay fraud conspiracy (2019)</a> — 477 compromised accounts; more than $1.5 million in fraudulent purchases. One prosecution, not prevalence.</li>
+<li><a href="https://www.santander.co.uk/about-santander/media-centre/press-releases/the-santander-quarterly-scamtracker-reveals-more-than-0">Santander UK — Q2 2025 Scamtracker</a> — Digital-wallet scam claims rose more than 70%; over £1.8 million reported stolen. Multiple wallets; claims reporting, not final net customer losses.</li>
+<li><a href="https://www.usenix.org/system/files/usenixsecurity24-anwar.pdf">USENIX Security — In Wallet We Trust (2024)</a> — Experimental enrollment and authorization failures across selected banks and wallets; some banks subsequently reported mitigation.</li>
+<li><a href="https://www.fca.org.uk/publication/feedback/fs25-1.pdf">FCA and PSR — Big tech and digital wallets (2025)</a> — Records concerns about control and liability; insufficient empirical evidence to establish incentive effects.</li>
+<li><a href="https://applepaypartners.apple.com/issuers/features/in-app-provisioning">Apple — In-App Provisioning</a> — Bank-app enrollment is supported and described as a requirement for participating issuers; that does not make it the exclusive enrollment route.</li>
+<li><a href="https://applepaypartners.apple.com/issuers/fraud-protection-for-issuers">Apple — Fraud Protection for Issuers</a> — Apple reports risk signals, device flagging and over $1 billion in prevented partner losses; comparative enrollment outcomes are not supplied on the page.</li>
+<li><a href="https://www.experian.com/blogs/insights/is-there-fraud-in-apple-pay/">Experian — Is there fraud in Apple Pay? (2015)</a> — Historical expert account of enrollment abuse; a cited 6% figure concerned one unnamed issuer.</li>
+<li><a href="https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Annual%20Fraud%20Report%202026.pdf">UK Finance — Annual Fraud Report 2026</a> — 2025 contactless fraud £46.8 million, up 8%; includes physical cards and mobile devices.</li>
+<li><a href="https://www.gov.uk/government/calls-for-evidence/unauthorised-fraud-in-the-uk/unauthorised-fraud-in-the-uk-call-for-evidence">UK Home Office — Unauthorised fraud call for evidence (2026)</a> — Recognizes wallet enrollment scams and acknowledges uncertainty about scale and causal drivers.</li>
+</ol>
+</section>
+</article>
+<footer><nav class="footer-nav" aria-label="Footer"><a href="/">OpenedTerminal</a><a href="/articles/joseph-calitoy-tech-blogger.html">About Joss / Joseph Calitoy</a></nav></footer>
+</main>
+</body>
+</html>
