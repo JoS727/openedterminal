@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The Egress Bill Is an Architecture Review | Openedterminal</title>
+<meta name="description" content="There is a document that reviews your architecture more honestly than any diagram in your repo: the monthly bill for data leaving your network."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-11-the-egress-bill-is-an-architecture-review.html">
+<meta property="og:type" content="article"><meta property="og:title" content="The Egress Bill Is an Architecture Review"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-11-the-egress-bill-is-an-architecture-review.html"><meta property="og:description" content="There is a document that reviews your architecture more honestly than any diagram in your repo: the monthly bill for data leaving your network."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "When Surveillance Works Against Freedom", "description": "A documentary research review and policy argument by Joseph Calitoy about license-plate tracking, institutional access, and the limits public safety must respect.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-11-the-egress-bill-is-an-architecture-review.html"}, "datePublished": "2026-11-17", "dateModified": "2026-11-17", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-11-the-egress-bill-is-an-architecture-review.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Research</nav>
+<p class="publication">Published November 17, 2026 · Documentary research review and opinion</p>
+<aside class="update" aria-labelledby="publication-update"><h2 id="publication-update">Publication update · November 17, 2026</h2>
+<p>The original paper below was drafted on November 13, 2026 and is preserved as written. On November 16, San Diego’s City Council voted to rescind authorization for the City’s use of Flock automated license-plate readers and Smart Streetlights. Mayor Todd Gloria said he would not veto either action. <a href="https://www.sandiego.gov/mayor/statement-mayor-todd-gloria-city-council-action-rescind-authorization-alprs-and-smart">City of San Diego statement</a>.</p>
+<p>KPBS reported on November 17 that the cameras remained in place pending a formal removal agreement. Rescinding authorization is not the same as physically removing cameras, confirming deletion of stored data, or establishing that a particular past search was unlawful. This update does not verify removal or data deletion. <a href="https://www.kpbs.org/news/public-safety/2026/11/17/city-council-withdraws-sdpds-flock-authorization-but-cameras-remain">KPBS reporting</a>.</p></aside>
+<article id="original-paper">
+<h1>The Egress Bill Is an Architecture Review</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 11, 2026 &nbsp;|&nbsp; Tech / Opinion</div>
+<p>There is a document that reviews your architecture more honestly than any diagram in your repo: the monthly bill for data leaving your network. Most teams read it as a finance artifact. It is actually the only diagram that shows how your system really talks to itself.</p>
+<p>I have sat in two reviews this quarter where the architecture deck described three clean services behind a gateway, and the egress line told a different story: forty terabytes a month crossing an availability zone boundary between two services that were supposed to be one logical unit. Nobody lied in the deck. The bill simply measured what the code did instead of what the diagram said.</p>
+<h2>Chattiness is a topology decision</h2>
+<p>Microservices make network hops cheap to write and expensive to run. A request that fans out to nine services and back is nine round trips, plus nine sets of retries, plus the logging each hop generates. None of that shows up as a design flaw in review. All of it shows up as a per-gigabyte charge you cannot explain.</p>
+<p>The fix is rarely "add a cache." It is usually to admit that two services which exchange a hundred thousand requests an hour are one service with an internal boundary, and that splitting them by team ownership cost more than it bought. That is an uncomfortable admission, because it sounds like a step back. It is not. It is reading your own bill correctly.</p>
+<h2>Cross-zone traffic is the silent one</h2>
+<p>Availability zone boundaries are the most expensive invisible line in cloud architecture. Replication is necessary. Chatty synchronous calls across zones usually are not. If a service in one zone is calling a service in another for every request, you have built a distributed system with a wide-area network inside it and you are paying latency and dollars for the privilege.</p>
+<p>The design question is not "how do we make cross-zone fast." It is "why is this call on the request path at all." Move it off the path, batch it, or accept that the two things belong in the same failure domain.</p>
+<h2>Logs and telemetry are production traffic</h2>
+<p>Observability vendors price on ingest, then charge again to get the data back out. Teams adopt a metric or a trace in a sprint and discover in the following quarter that shipping the telemetry costs more than running the service it describes.</p>
+<p>This is an architecture problem disguised as a procurement problem. Sample at the source. Decide what you would actually page on and drop the rest. A log line nobody queries is not observability, it is a bill with timestamps.</p>
+<h2>Model the bill before the topology</h2>
+<p>When I help choose between two designs, I now ask for a rough monthly data-flow model before the diagram is finalized: bytes per request, requests per second, hop count, and which hops cross a boundary that has a price. It takes an hour with a whiteboard and it kills more bad designs than a month of review meetings, because it turns an argument about taste into arithmetic.</p>
+<p>This is not an argument for the cheapest architecture. Sometimes the expensive topology is correct: isolation costs money and earns it back the first time a failure is contained. The argument is that the cost should be a stated design input rather than a surprise three months after launch, attributed to a team that inherited the decision.</p>
+<p>Go read last month's egress line. Find the largest single flow. Ask which two components it connects and whether anyone consciously chose that boundary. In my experience the answer is no more than half the time, and every one of those noes is an architecture review waiting to be scheduled.</p>
+</article><footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-11-the-egress-bill-is-an-architecture-review.html">About Joseph Calitoy</a></footer>
+</main></body></html>
