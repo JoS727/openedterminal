@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Your Postmortem Template Decides What You Are Allowed to Learn | Openedterminal</title>
+<meta name="description" content="Every incident review I have read in the last year uses the same five headings: summary, timeline, root cause, impact, action items."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-12-your-postmortem-template-decides-what-you-are-allowed-to-learn.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Your Postmortem Template Decides What You Are Allowed to Learn"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-12-your-postmortem-template-decides-what-you-are-allowed-to-learn.html"><meta property="og:description" content="Every incident review I have read in the last year uses the same five headings: summary, timeline, root cause, impact, action items."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your Postmortem Template Decides What You Are Allowed to Learn", "description": "Every incident review I have read in the last year uses the same five headings: summary, timeline, root cause, impact, action items.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-12-your-postmortem-template-decides-what-you-are-allowed-to-learn.html"}, "datePublished": "2026-12-12T05:32:33Z", "dateModified": "2026-12-12T05:32:33Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-12-your-postmortem-template-decides-what-you-are-allowed-to-learn.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering opinion</nav>
+<p class="publication">Published December 12, 2026 · Engineering opinion</p>
+<article id="original-paper">
+<h1>Your Postmortem Template Decides What You Are Allowed to Learn</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 12, 2026 &nbsp;|&nbsp; Engineering opinion</div>
+<p>Every incident review I have read in the last year uses the same five headings: summary, timeline, root cause, impact, action items. The template feels neutral. It is not. It is an argument about what counts as an explanation, and it quietly rules out most of the things that actually caused the outage.</p>
+<p>Start with root cause. Singular. The phrase assumes a chain that terminates in one faulty decision, and the meeting spends its energy walking backwards until it finds a person or a line of code to stop on. What it usually finds is a condition that was normal for two years and became fatal only in combination with three other normal conditions.</p>
+<p>Then human error. This is not a cause. It is where the analysis stops. An engineer ran the wrong command because the staging and production consoles look identical, the command had no confirmation, and the runbook was out of date. Every one of those is a system property that can be changed. Writing human error converts all three into a training problem, and training is the cheapest thing to promise and the first thing to be skipped.</p>
+<p>The timeline is the most useful section and usually the least honest. It records what people remember, in the order that makes the story coherent. It rarely records the twelve minutes someone spent looking for a dashboard that no longer existed, or the fact that the incident channel had two people named Sam. Those minutes are the actual cost of the response, and they are the raw material for the fix.</p>
+<p>Action items deserve a harder rule than most teams apply. An action item needs an owner, a date, and a test that can fail. Improve monitoring fails all three. Add a synthetic check on the checkout endpoint that pages the on-call if p95 exceeds two seconds for five minutes, owned by payments, live by the nineteenth, is a different object entirely. Most postmortems produce a list of sentiments and call them actions.</p>
+<p>I have started asking a question before the review: what did we believe about this system that turned out to be false? That question produces better material than root cause, because it points at the model rather than the mistake. The model is what you actually need to update.</p>
+<p>The template should end with what changed in the system, not what changed in the document. If the only artifact of an incident is a wiki page, the incident will happen again on a schedule, and the next review will cite the previous one as evidence that the team takes reliability seriously.</p>
+<p>None of this requires a new tool. It requires editing the template: plural causes, no human error as a terminal node, a timeline that includes confusion and search time, actions with owners and dates, and one section for what the team now believes that it did not believe before. The template is a lens. Choose it deliberately.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-12-your-postmortem-template-decides-what-you-are-allowed-to-learn.html">About Joseph Calitoy</a></footer>
+</main></body></html>
