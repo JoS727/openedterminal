@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The Migration Is Over When You Delete the Old Path | Openedterminal</title>
+<meta name="description" content="Every migration roadmap ends with &quot;decommission legacy.&quot; Almost none of them reach it, and the reason is structural."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-13-the-migration-is-over-when-you-delete-the-old-path.html">
+<meta property="og:type" content="article"><meta property="og:title" content="The Migration Is Over When You Delete the Old Path"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-13-the-migration-is-over-when-you-delete-the-old-path.html"><meta property="og:description" content="Every migration roadmap ends with &quot;decommission legacy.&quot; Almost none of them reach it, and the reason is structural."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Migration Is Over When You Delete the Old Path", "description": "Every migration roadmap ends with \"decommission legacy.\" Almost none of them reach it, and the reason is structural.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-13-the-migration-is-over-when-you-delete-the-old-path.html"}, "datePublished": "2026-12-13T05:32:18Z", "dateModified": "2026-12-13T05:32:18Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-13-the-migration-is-over-when-you-delete-the-old-path.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering opinion</nav>
+<p class="publication">Published December 13, 2026 · Engineering opinion</p>
+<article id="original-paper">
+<h1>The Migration Is Over When You Delete the Old Path</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 13, 2026 &nbsp;|&nbsp; Engineering opinion</div>
+<p>Every migration I have watched in the last five years has the same last line on the roadmap: decommission the legacy path. Almost none of them reach it. The new system ships, the dashboards go green, the announcement goes out, and the old path stays reachable for another three years with a comment that says TODO.</p>
+<p>Dual-write was supposed to be a bridge. A bridge with no expiry date becomes a road, and roads get traffic. Two write paths mean two sets of invariants, two failure modes, and a reconciliation job that no one owns and everyone depends on. The reconciliation job is always the tell. If your migration plan includes one, you have built a permanent system to manage a temporary overlap.</p>
+<p>What done is not: the new service serving production traffic. What done is not: the old service at zero requests per second on a graph that samples every five minutes. What done is: no credential in production can reach the old write path, and the code is deleted from the repository. Everything short of that is a stage of the migration, dressed as its conclusion.</p>
+<p>Read paths are where these things actually live. The traffic graph shows nothing, and then one internal tool, one nightly report, and one analyst's notebook are still hitting the old endpoint from a hostname that predates the migration. They do not appear in service metrics because they are not services. They are people, and people do not show up in a request rate unless you instrument for them.</p>
+<p>So instrument instead of guessing. Log every request to the old path with the calling identity, the user agent, and the token's owner. Wait two weeks, longer if the workload is monthly. Then you have a list of nine names instead of a theory about who might still be using it. Nine names is a week of work. A theory is a year.</p>
+<p>Feature flags have the same failure mode with better marketing. A flag with no removal date is a permanent fork with extra steps, and it accumulates a testing matrix that doubles with every flag you leave in. The rule I use: a flag is created with an owner and a removal date in the same ticket that creates it. If the date passes and the flag is still in, it gets escalated like any other missed commitment, because it is one.</p>
+<p>The organizational reason this fails is not laziness. Deletion is invisible work. Nobody gets promoted for a smaller system. The engineer who removes three thousand lines and one database gets the same review as the one who added a feature nobody asked for. So the incentive quietly points at the wrong end of the project, and the roadmap keeps its last line for another quarter.</p>
+<p>The fix is to make the deletion a deliverable with a date before the first line of the new path is written. Put the date in the design document next to the rollback plan. Put the deletion ticket in the same epic as the build. Then, when the migration is ninety percent done and the team is tired, the remaining ten percent is already someone's assignment rather than a sentence at the bottom of a slide.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-13-the-migration-is-over-when-you-delete-the-old-path.html">About Joseph Calitoy</a></footer>
+</main></body></html>
