@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Your Retry Logic Is a Load Multiplier | Openedterminal</title>
+<meta name="description" content="Four layers each retrying three times turns one request into twenty-seven. A retry budget, full jitter and a deadline are the whole fix."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-15-your-retry-logic-is-a-load-multiplier.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Your Retry Logic Is a Load Multiplier"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-15-your-retry-logic-is-a-load-multiplier.html"><meta property="og:description" content="Four layers each retrying three times turns one request into twenty-seven. A retry budget, full jitter and a deadline are the whole fix."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your Retry Logic Is a Load Multiplier", "description": "Four layers each retrying three times turns one request into twenty-seven. A retry budget, full jitter and a deadline are the whole fix.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-15-your-retry-logic-is-a-load-multiplier.html"}, "datePublished": "2026-12-15T05:33:39Z", "dateModified": "2026-12-15T05:33:39Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-15-your-retry-logic-is-a-load-multiplier.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering opinion</nav>
+<p class="publication">Published December 15, 2026 · Engineering opinion</p>
+<article id="original-paper">
+<h1>Your Retry Logic Is a Load Multiplier</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 15, 2026 &nbsp;|&nbsp; Engineering opinion</div>
+<p>A retry is a bet that the failure was transient. Most of the time it is a bet made by four different layers of the stack at once &mdash; the mobile client, the load balancer, the service mesh, and the application code &mdash; each of which believes it is the only one retrying. When the backend slows down, those layers multiply instead of adding, and a system that was struggling at one thousand requests per second is suddenly being asked for four thousand.</p>
+<p>This is not a hypothetical. It is the standard shape of a cascading failure: a dependency gets slow, retries pile on, the dependency gets slower, more retries arrive, and the whole thing collapses while every individual component reports that it is behaving exactly as configured.</p>
+<p>The arithmetic is worth doing once, for your own system. If each of three layers retries three times, a single user action can become twenty-seven requests at the innermost service. If the client retries on timeout and the timeout is thirty seconds, the user has already given up before the third attempt begins.</p>
+<p>The first fix is a retry budget, not a retry count. gRPC has this built in: a service may retry up to ten per cent of its successful request volume, and when the budget is exhausted, retries stop. That single rule converts retries from an amplifier into a bounded overhead, and it degrades gracefully instead of all at once.</p>
+<p>The second fix is jitter. Exponential backoff without jitter synchronizes every client on the same schedule, which produces a thundering herd arriving precisely when the service has just begun to recover. Full jitter &mdash; a random delay between zero and the computed backoff &mdash; is the difference between a queue and a stampede. It is three lines of code and it is skipped constantly.</p>
+<p>The third fix is idempotency, because a retry is only safe if the outcome of the first attempt is knowable. An idempotency key on a POST turns <code>did my payment go through</code> into a lookup rather than a guess. Without one, retrying a write is a coin flip that sometimes charges a customer twice, and the incident review will use the word “duplicate” in a way that makes everyone uncomfortable.</p>
+<p>The fourth fix is deadline propagation. If the edge allows thirty seconds, the service should not allow thirty seconds to its own dependency, because there is no point starting work that cannot be returned. Deadlines should shrink as they move inward, and every layer should refuse to start an operation it cannot finish in the time it has left. This is the one most teams skip, and it is the one that keeps a slow dependency from becoming a slow request everywhere.</p>
+<p>Then instrument it. Retries are usually invisible in metrics because the successful retry looks like a success. Count them as a first-class signal &mdash; retries per request, retries per dependency, retry budget consumed &mdash; and alert on the ratio, not just the error rate. A service with a two per cent error rate and a ninety per cent retry rate is not healthy; it is a system about to fall over quietly.</p>
+<p>The opinion, since this is an opinion column: treat a retry as a load-shedding decision rather than a resilience feature. Every retry should be justified by an error class you have actually observed, bounded by a budget you can state, and safe because of an idempotency guarantee you can point to. Anything else is optimism with a for-loop.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-15-your-retry-logic-is-a-load-multiplier.html">About Joseph Calitoy</a></footer>
+</main></body></html>
