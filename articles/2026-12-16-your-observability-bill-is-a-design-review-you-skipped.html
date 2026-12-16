@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Your Observability Bill Is a Design Review You Skipped | Openedterminal</title>
+<meta name="description" content="When log volume grows faster than traffic, the problem is not the vendor's pricing. It is that nobody designed what to observe."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-16-your-observability-bill-is-a-design-review-you-skipped.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Your Observability Bill Is a Design Review You Skipped"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-16-your-observability-bill-is-a-design-review-you-skipped.html"><meta property="og:description" content="When log volume grows faster than traffic, the problem is not the vendor's pricing. It is that nobody designed what to observe."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your Observability Bill Is a Design Review You Skipped", "description": "When log volume grows faster than traffic, the problem is not the vendor's pricing. It is that nobody designed what to observe.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-16-your-observability-bill-is-a-design-review-you-skipped.html"}, "datePublished": "2026-12-16T05:33:05Z", "dateModified": "2026-12-16T05:33:05Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-16-your-observability-bill-is-a-design-review-you-skipped.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering opinion</nav>
+<p class="publication">Published December 16, 2026 · Engineering opinion</p>
+<article id="original-paper">
+<h1>Your Observability Bill Is a Design Review You Skipped</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 16, 2026 &nbsp;|&nbsp; Engineering opinion</div>
+<p>Every engineering organization I have worked with in the last three years has the same quiet line item growing faster than compute: observability. Logs, metrics, traces, the vendors that collect them, and the storage tier nobody wants to look at. It is usually approved without a conversation because it is framed as safety, and safety is hard to argue with. Then it doubles, and doubles again, and the team starts sampling production logs to keep the invoice under control &mdash; which is a strange way to run the system you are trying to see.</p>
+<p>The root cause is almost never the vendor's pricing. It is that nobody designed what to observe. A service is instrumented by default: the framework emits a log line per request, the HTTP client emits another, the database driver emits two more, and someone adds a debug line that ships to production because it was useful in staging. Multiply by request volume and you have a bill, not a signal.</p>
+<p>Cardinality is where the money goes. A metric labelled by user ID, request ID, or a raw path with an unbounded set of values produces a time series per value, and each one costs storage and query time whether or not anyone looks at it. The same is true of trace tags: attaching an email address to every span is a privacy problem and a cost problem wearing the same costume.</p>
+<p>I ask three questions in a design review now. What question will this data answer? Who will ask it, and how often? What happens if we keep one per cent of it? If the answers are vague, the data is decoration. If the answers are specific &mdash; error rate by endpoint, latency by dependency, retry ratio per customer tier &mdash; then retention and cardinality follow from the question, and the bill becomes predictable.</p>
+<p>The second fix is to treat debug logging as a feature with an owner. Structured logs at a level that can be turned up per service at runtime, off by default in the hot path, and a rule that anything logged above a certain volume needs a review. Most teams already have the mechanism; they lack the norm that makes using it normal.</p>
+<p>The third is to separate the data you need in an incident from the data you need for analytics. Incident data is high-resolution, short-retention, and cheap to query. Analytics data is aggregated, long-retention, and can be batched. Forcing both through one pipeline is how a company ends up paying top-tier prices to store a year of request logs that nobody has opened since the migration.</p>
+<p>None of this requires a new platform. It requires someone to own the pipeline end to end &mdash; collection, sampling, retention, and the invoice &mdash; and to sit in the architecture review where new services are designed. Observability is not a product you buy. It is a property of how the system was built, and the bill is the receipt.</p>
+<p>The opinion, since this is an opinion column: if your observability spend is growing faster than your traffic, you do not have an observability strategy. You have a data retention policy by accident, and it is being written by whoever last added a log line.</p></article><footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-16-your-observability-bill-is-a-design-review-you-skipped.html">About Joseph Calitoy</a></footer>
+</main></body></html>
