@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The Dependency You Didn't Choose Is Still Yours | Openedterminal</title>
+<meta name="description" content="Your lockfile holds six hundred packages and your package.json lists thirty. The gap between those numbers is where supply-chain incidents live, and nobody agreed to own it."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-18-the-dependency-you-didn-t-choose-is-still-yours.html">
+<meta property="og:type" content="article"><meta property="og:title" content="The Dependency You Didn't Choose Is Still Yours"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-18-the-dependency-you-didn-t-choose-is-still-yours.html"><meta property="og:description" content="Your lockfile holds six hundred packages and your package.json lists thirty. The gap between those numbers is where supply-chain incidents live, and nobody agreed to own it."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Dependency You Didn't Choose Is Still Yours", "description": "Your lockfile holds six hundred packages and your package.json lists thirty. The gap between those numbers is where supply-chain incidents live, and nobody agreed to own it.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-18-the-dependency-you-didn-t-choose-is-still-yours.html"}, "datePublished": "2026-12-18T05:32:57Z", "dateModified": "2026-12-18T05:32:57Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-18-the-dependency-you-didn-t-choose-is-still-yours.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering opinion</nav>
+<p class="publication">Published December 18, 2026 · Engineering opinion</p>
+<article id="original-paper">
+<h1>The Dependency You Didn't Choose Is Still Yours</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 18, 2026 &nbsp;|&nbsp; Engineering opinion</div>
+<p>Nobody chose the transitive dependency. It arrived inside a package someone added in 2021 to parse a date, and now it runs in your production image with a maintainer you have never met.</p>
+<p>Ownership follows consequence, not intent. If it executes in your process, it is your code, regardless of who wrote it.</p>
+<p>Most teams cannot count their dependencies. Ask for the number and you will get the direct ones, usually under thirty, while the lockfile holds six hundred. The gap between those two numbers is where supply-chain incidents live.</p>
+<p>A lockfile pins a version; it does not accept responsibility for it. Pinning protects you from surprise upgrades, not from a CVE published against a version you pinned two years ago and never revisited.</p>
+<p>Risk concentrates in the long tail. A package with one maintainer, no release in three years, and an install script is a different risk than a well-funded library with a security policy. Both are one line in package.json.</p>
+<p>You cannot allowlist your way out at scale. The tree is too large, the tooling changes too fast, and the business will not wait. What works is smaller: know what runs at install, vendor the handful of packages that are genuinely critical, and set a monthly window where upgrades get done rather than discussed.</p>
+<p>The uncomfortable part is that supply-chain security is maintenance discipline wearing a security budget. An SBOM without an upgrade cadence is a filing cabinet. A scanner nobody triages is a subscription.</p>
+<p>A concrete Monday: list direct dependencies with no release in twenty-four months. Find every package in your tree with a postinstall script. Pin your CI actions to commit SHAs. Put the upgrade window on the calendar with a name next to it.</p>
+<p>You ship the entire tree. Treat it like code you wrote, because in every way that matters at 2 a.m., you did.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-18-the-dependency-you-didn-t-choose-is-still-yours.html">About Joseph Calitoy</a></footer>
+</main></body></html>
