@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The Database Is Not a Queue | Openedterminal</title>
+<meta name="description" content="Every few years a team decides it can save an infrastructure component by putting the job queue in the database."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-20-the-database-is-not-a-queue.html">
+<meta property="og:type" content="article"><meta property="og:title" content="The Database Is Not a Queue"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-20-the-database-is-not-a-queue.html"><meta property="og:description" content="Every few years a team decides it can save an infrastructure component by putting the job queue in the database."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Database Is Not a Queue", "description": "Every few years a team decides it can save an infrastructure component by putting the job queue in the database.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-20-the-database-is-not-a-queue.html"}, "datePublished": "2026-12-20T05:32:51Z", "dateModified": "2026-12-20T05:32:51Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-20-the-database-is-not-a-queue.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering</nav>
+<p class="publication">Published December 20, 2026 · Engineering</p>
+<article id="original-paper">
+<h1>The Database Is Not a Queue</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 20, 2026 &nbsp;|&nbsp; Engineering</div>
+<p>Every few years a team decides it can save an infrastructure component by putting the job queue in the database. The argument is always reasonable: we already run Postgres, the jobs need to be transactional with the data, and one less system is one less thing to page someone about.</p>
+<p>The first version works. A table with a status column, a scheduled_at timestamp, and a worker that polls every second. It runs fine at a hundred jobs a minute and it will run fine at a thousand, which is exactly why the decision survives long enough to become expensive.</p>
+<h2>What polling actually costs</h2>
+<p>A polling worker is a busy loop wearing a costume. Every tick is a query, and every query touches the same rows, which means locks, which means contention. Add four workers and you have four processes competing for the same head of the queue; add twenty and the database spends more time arbitrating access than doing work.</p>
+<p>The standard fix is SELECT ... FOR UPDATE SKIP LOCKED LIMIT 1, and it is a good fix. It lets workers claim different rows without blocking each other. What it does not fix is the write amplification: every claim and every completion is an update, and in Postgres an update writes a new row version. A queue table with high throughput becomes a churn machine, generating dead tuples faster than autovacuum wants to clean them. Bloat arrives quietly, then the indexes get less useful, then the whole database slows down for reasons that have nothing to do with the queue.</p>
+<h2>The semantics you did not ask for</h2>
+<p>A queue has three properties a table does not give you for free: ordering, visibility, and a definition of failure.</p>
+<p>Ordering: rows have no inherent order, and a timestamp column plus an index is an approximation that drifts under concurrent writes. If your jobs must run in sequence per key, you will end up building a lock table and calling it a partition key.</p>
+<p>Visibility: when a worker claims a job and then dies, the row stays claimed forever unless you implement a visibility timeout by hand. Now you own a lease mechanism, a heartbeat, and a reaper process. This is the moment the database queue has become a distributed system, except it is undocumented and only two people understand it.</p>
+<p>Failure: retries need a counter, backoff needs a schedule, and poison messages need a dead-letter destination. All of that is straightforward to add and none of it is straightforward to add correctly at 2am during an incident.</p>
+<h2>When the database queue is the right answer</h2>
+<p>There is a real case for it, and it is transactional consistency. If a job must be enqueued in the same transaction that writes the business record, the outbox pattern is the honest version: write the job to an outbox table inside the transaction, then have a separate publisher move it to a real queue. One commit, no dual-write failure, and the queue does the queueing.</p>
+<p>If your volume is low, your durability requirements are mild, and the operational cost of another system is genuinely higher than the contention, a database-backed queue is a defensible engineering decision. Defensible means documented, with an owner and a threshold at which it gets replaced.</p>
+<p>What is not defensible is calling it temporary for four years. The migration cost compounds: every month of growth makes the cutover riskier, and the team that wrote it has usually moved on.</p>
+<p>The rule I use is simple. A queue is a system with delivery semantics. If you would be upset to lose a job, and you cannot describe exactly when a job is retried and when it is dead, you do not have a queue. You have a table with a status column, and it is holding your architecture hostage.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-20-the-database-is-not-a-queue.html">About Joseph Calitoy</a></footer>
+</main></body></html>
