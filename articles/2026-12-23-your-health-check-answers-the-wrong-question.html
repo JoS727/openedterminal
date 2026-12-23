@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Your Health Check Answers the Wrong Question | Openedterminal</title>
+<meta name="description" content="A liveness probe should not measure readiness, and a health check that calls every dependency can take down the fleet."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-23-your-health-check-answers-the-wrong-question.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Your Health Check Answers the Wrong Question"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-23-your-health-check-answers-the-wrong-question.html"><meta property="og:description" content="A liveness probe should not measure readiness, and a health check that calls every dependency can take down the fleet."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your Health Check Answers the Wrong Question", "description": "A liveness probe should not measure readiness, and a health check that calls every dependency can take down the fleet.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-23-your-health-check-answers-the-wrong-question.html"}, "datePublished": "2026-12-23T05:32:21Z", "dateModified": "2026-12-23T05:32:21Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-23-your-health-check-answers-the-wrong-question.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering opinion</nav>
+<p class="publication">Published December 23, 2026 · Engineering opinion</p>
+<article id="original-paper">
+
+
+<h1>Your Health Check Answers the Wrong Question</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 23, 2026 &nbsp;|&nbsp; Engineering opinion</div>
+<p>Most services expose a health endpoint that returns 200 if the process is running. That is not a health check. That is a pulse.</p>
+<p>A liveness check answers one question: should this process be killed and restarted? A readiness check answers another: should this process receive traffic? They are different questions, and most teams answer neither. They wire one endpoint to the load balancer, one probe to the orchestrator, and hope the thing that comes back is close enough.</p>
+<p>The failure mode is familiar. The process is up, the port is open, the endpoint returns 200 &mdash; and every request fails because the database connection pool is exhausted, the disk is full, or a required dependency is timing out. The load balancer keeps sending traffic. The orchestrator keeps the pod alive. The status page stays green because the check that feeds it is measuring the wrong thing.</p>
+<p>The opposite failure is worse in production. A readiness check that calls every downstream dependency will take the whole fleet out of rotation when one shared service hiccups. Now a degraded dependency becomes a total outage, because the health check turned a partial failure into a coordinated one. Health checks are load-bearing; badly designed, they amplify incidents.</p>
+<p>The useful discipline is to separate the questions explicitly. Liveness: is this process deadlocked or wedged in a way a restart would fix? Check the event loop, the worker threads, the last successful loop tick. Do not check dependencies. Readiness: can this instance serve its share of traffic right now? Check local resources &mdash; connection pool saturation, disk, the circuit breaker state for critical dependencies. Not a full end-to-end request. If the check does what the request does, it doubles the load and fails for the same reasons.</p>
+<p>Then there is depth. A health endpoint should tell you why it is unhealthy, not just that it is. A bare 503 is a shrug. A 503 that says the postgres pool is at 100 of 100 with 340 waiting tells the on-call where to look before they open a laptop. Keep it cheap, keep it specific, and never let it leak secrets or internal topology to an unauthenticated caller.</p>
+<p>Finally, test the checks. Kill a dependency in staging and watch what the load balancer does. Fill the disk and watch the readiness probe. Drain a node and confirm the connection handling. A health check that has never been seen failing is not a control; it is a decoration.</p>
+<p>The question is not whether the service is up. It is what should happen next, and whether this endpoint gives the system enough information to do it. Answer that, and the green dashboard might finally mean something.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-23-your-health-check-answers-the-wrong-question.html">About Joseph Calitoy</a></footer>
+</main></body></html>
