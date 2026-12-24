@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Your CI Pipeline Is a Product and You Have Never Met Its Users | Openedterminal</title>
+<meta name="description" content="Every engineer on your team uses the build pipeline more often than they use any internal tool you own. Ten, twenty, thirty times a week."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-24-your-ci-pipeline-is-a-product-and-you-have-never-met-its-users.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Your CI Pipeline Is a Product and You Have Never Met Its Users"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-24-your-ci-pipeline-is-a-product-and-you-have-never-met-its-users.html"><meta property="og:description" content="Every engineer on your team uses the build pipeline more often than they use any internal tool you own. Ten, twenty, thirty times a week."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your CI Pipeline Is a Product and You Have Never Met Its Users", "description": "Every engineer on your team uses the build pipeline more often than they use any internal tool you own. Ten, twenty, thirty times a week.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-24-your-ci-pipeline-is-a-product-and-you-have-never-met-its-users.html"}, "datePublished": "2026-12-24T05:32:21Z", "dateModified": "2026-12-24T05:32:21Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-24-your-ci-pipeline-is-a-product-and-you-have-never-met-its-users.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering opinion</nav>
+<p class="publication">Published December 24, 2026 · Engineering opinion</p>
+<article id="original-paper">
+
+
+
+<h1>Your CI Pipeline Is a Product and You Have Never Met Its Users</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 24, 2026 &nbsp;|&nbsp; Engineering opinion</div>
+<p>Every engineer on your team uses the build pipeline more often than they use any internal tool you own. Ten, twenty, thirty times a week. It is the most-used interface your organisation ships, and it is the only one with no product manager, no on-call rotation of its own, and no user research whatsoever.</p>
+<p>Start by measuring the wait, not the runtime. Queue time, checkout, dependency install, test, deploy. Report the median and the ninetieth percentile separately, because they describe different products. The median is what people feel on a good day. The ninetieth percentile is what they plan their afternoon around, and it is the number that teaches people to batch changes into one enormous pull request.</p>
+<p>The failures are usually unglamorous. A cache key that misses silently after a lockfile change, so every build re-downloads the same eight hundred megabytes. Test shards split by file count instead of runtime, so one shard carries half the suite. A flaky test that gets rerun by hand until it goes green, which is not a workaround but a policy: the team has decided that red means nothing.</p>
+<p>Then there is queueing. A single runner serialising merges means the throughput of the whole engineering organisation is one machine. You will not see this in a dashboard. You will see it in the way people stop merging on Friday, and in the two-hour gaps where nobody ships, and in the standup where three people say they are waiting on CI.</p>
+<p>My opinion is that the pipeline needs an owner, a dashboard with the two percentiles, and a budget. Build minutes are cloud spend with worse visibility. If a service cost this much per month and had this many failures, someone would be asked about it in a review. The pipeline is exempt because it is infrastructure, which in practice means it is nobody's job.</p>
+<p>Flaky tests deserve special contempt. A flake is not a known issue; it is a broken contract with everyone who reads the badge. Quarantine it with a named owner and a date, or delete it. An indefinitely quarantined test is a comment that costs money.</p>
+<p>Design for the loop, not the matrix. The common change &mdash; one file, one service &mdash; should have a fast path under ten minutes. The full cross-platform matrix can run nightly, or on release branches, or on whatever cadence the risk actually justifies. Optimising the exhaustive suite while the everyday loop takes forty minutes is optimising the wrong number, the one nobody waits for.</p>
+<p>Your pipeline is the first product every engineer touches every morning and the last one they blame at night. Give it an owner, measure the wait, and ship it like something people have to use. Because they do.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-24-your-ci-pipeline-is-a-product-and-you-have-never-met-its-users.html">About Joseph Calitoy</a></footer>
+</main></body></html>
