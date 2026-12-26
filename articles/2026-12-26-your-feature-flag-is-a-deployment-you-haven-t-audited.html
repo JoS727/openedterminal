@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Your Feature Flag Is a Deployment You Haven't Audited | Openedterminal</title>
+<meta name="description" content="Trunk-based development moved the ceremony out of releases and into a toggle. The control did not disappear; it changed address."><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-26-your-feature-flag-is-a-deployment-you-haven-t-audited.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Your Feature Flag Is a Deployment You Haven't Audited"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-26-your-feature-flag-is-a-deployment-you-haven-t-audited.html"><meta property="og:description" content="Trunk-based development moved the ceremony out of releases and into a toggle. The control did not disappear; it changed address."><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your Feature Flag Is a Deployment You Haven't Audited", "description": "Trunk-based development moved the ceremony out of releases and into a toggle. The control did not disappear; it changed address.", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-26-your-feature-flag-is-a-deployment-you-haven-t-audited.html"}, "datePublished": "2026-12-26T05:32:13Z", "dateModified": "2026-12-26T05:32:13Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-26-your-feature-flag-is-a-deployment-you-haven-t-audited.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering opinion</nav>
+<p class="publication">Published December 26, 2026 · Engineering opinion</p>
+<article id="original-paper">
+
+
+
+
+
+<h1>Your Feature Flag Is a Deployment You Haven't Audited</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 26, 2026 &nbsp;|&nbsp; Engineering opinion</div>
+<p>Every team I have worked with has a deploy process. Very few have a flag process, and yet the flag is where most production state actually changes now. The deploy ships code that does nothing. The flag turns it on, for some users, in some regions, at some hour, and nobody signs off on that moment.</p>
+<p>This is the quiet consequence of trunk-based development done well. We removed the ceremony from releases and moved it into a toggle. That is a real improvement &mdash; deploys are smaller, rollbacks are faster &mdash; but the control we removed did not disappear. It changed address.</p>
+<p>The failure modes are predictable. A flag is created for a launch, left at 100 percent, and never deleted; a year later nobody knows whether the code behind the off branch still works. A kill switch is added during an incident and forgotten, so the next incident flips a value that also disables a cache warmer nobody remembers. Flags multiply into a matrix no single person can enumerate, which means no one can answer the simplest question a responder has: what changed in the last hour.</p>
+<p>The fix is not to abandon flags. It is to treat them as the deployment mechanism they are and give them the same discipline. Every flag gets an owner, a type, and an expiry. Release flags expire in weeks. Ops flags &mdash; kill switches, circuit breakers &mdash; are permanent but documented with the failure they exist to absorb and the exact effect of turning them off.</p>
+<p>Name them so the state is legible from a dashboard. A flag called <code>new_checkout</code> tells you nothing at three in the morning. <code>checkout_v2_release</code>, <code>payments_stripe_killswitch</code>, and <code>search_embed_rerank</code> tell you what system they touch and what kind of risk they carry. The naming convention is not cosmetic; it is the index that makes the flag list usable during an incident.</p>
+<p>Then put them in the deploy path. A deploy that flips a flag should produce a log line, an annotation on the dashboard, and an entry in the same change feed as the code. If your monitoring cannot correlate a latency spike with a flag change, you are reading half the story. The flag service should expose an audit trail of who changed what and when, and that trail should be searchable by someone who is not an administrator.</p>
+<p>The cleanup is the part everyone skips. A flag that has been at 100 percent for thirty days is dead code with a database row. Delete the branch, delete the flag, and make it a condition of the launch review rather than a chore for later. Teams that do this keep a flag list short enough to read in a meeting, which is the only version that survives contact with an on-call rotation.</p>
+<p>You would not let an engineer merge to main without a review. Do not let a flag flip production without the same trace. The deploy is not the last step any more. It is the first half of a change, and the second half is the one your users feel.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-26-your-feature-flag-is-a-deployment-you-haven-t-audited.html">About Joseph Calitoy</a></footer>
+</main></body></html>
