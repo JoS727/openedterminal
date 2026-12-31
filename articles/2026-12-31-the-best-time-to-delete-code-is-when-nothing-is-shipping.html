@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The Best Time to Delete Code Is When Nothing Is Shipping | Openedterminal</title>
+<meta name="description" content="The last two weeks of December are the only weeks when nobody wants a feature. The release calendar is empty, the people who approve things are away, and the…"><meta name="author" content="Joseph Calitoy"><link rel="canonical" href="https://openedterminal.com/articles/2026-12-31-the-best-time-to-delete-code-is-when-nothing-is-shipping.html">
+<meta property="og:type" content="article"><meta property="og:title" content="The Best Time to Delete Code Is When Nothing Is Shipping"><meta property="og:url" content="https://openedterminal.com/articles/2026-12-31-the-best-time-to-delete-code-is-when-nothing-is-shipping.html"><meta property="og:description" content="The last two weeks of December are the only weeks when nobody wants a feature. The release calendar is empty, the people who approve things are away, and the…"><meta name="twitter:card" content="summary">
+<style>
+:root{--bg-base:#08090a;--bg-surface:#0f1110;--bg-card:#121413;--accent:#00ff9c;--accent-dim:#14b878;--text:#e4e4e7;--text-muted:#71717a;--border:#27272a;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text);font-family:var(--font-sans);line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:780px;margin:0 auto;padding:40px 20px}
+.breadcrumb{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a{color:var(--accent-dim)}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+h2{font-size:1.4rem;font-weight:700;margin:32px 0 16px;color:#fff}
+h3{font-size:1.1rem;font-weight:600;margin:24px 0 12px;color:var(--accent)}
+.meta{font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.meta a{color:var(--accent-dim)}
+p{margin-bottom:16px}
+ul,ol{margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem}
+th{background:var(--bg-card);padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.9rem}
+strong{color:#fff}
+blockquote{border-left:3px solid var(--accent);padding-left:16px;margin:16px 0;color:var(--text-muted);font-style:italic}
+code{font-family:var(--font-mono);background:var(--bg-card);padding:2px 6px;border-radius:4px;font-size:.85rem;color:var(--accent)}
+.hero{height:120px;background:linear-gradient(135deg,#0a0a0a,#0a3320);border-radius:8px;margin-bottom:32px;border:1px solid var(--border)}
+.nav-section{display:flex;justify-content:space-between;margin:40px 0;padding:20px 0;border-top:1px solid var(--border)}
+.nav-section a{font-family:var(--font-mono);font-size:.85rem}
+.network-section{margin:40px 0;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.network-section h3{margin-top:0}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.network-grid a{display:block;padding:10px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;font-size:.8rem;font-family:var(--font-mono);transition:.2s}
+.network-grid a:hover{border-color:var(--accent);text-decoration:none}
+
+
+
+
+
+.newsletter{margin:40px 0;padding:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;text-align:center}
+.newsletter h3{margin-top:0}
+.newsletter form{display:flex;gap:10px;max-width:400px;margin:16px auto}
+.newsletter input{flex:1;padding:10px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-sans)}
+.newsletter button{padding:10px 20px;background:var(--accent);color:#000;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);text-align:center}
+footer a{color:var(--accent-dim)}
+@media(max-width:640px){.container{padding:20px 14px}h1{font-size:1.5rem}table{font-size:.8rem}th,td{padding:6px 8px}}
+
+.update{padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--bg-card);margin:24px 0}.update h2{margin-top:0}.publication{color:#aaa;font-size:.875rem}a{overflow-wrap:anywhere}h1{line-height:1.2}.subtitle{line-height:1.5} .book-note{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Best Time to Delete Code Is When Nothing Is Shipping", "description": "The last two weeks of December are the only weeks when nobody wants a feature. The release calendar is empty, the people who approve things are away, and the…", "author": {"@type": "Person", "name": "Joseph Calitoy", "url": "https://openedterminal.com/articles/2026-12-31-the-best-time-to-delete-code-is-when-nothing-is-shipping.html"}, "datePublished": "2026-12-31T05:33:15Z", "dateModified": "2026-12-31T05:33:15Z", "mainEntityOfPage": "https://openedterminal.com/articles/2026-12-31-the-best-time-to-delete-code-is-when-nothing-is-shipping.html", "publisher": {"@type": "Organization", "name": "OpenedTerminal"}}</script></head><body><main class="container">
+<nav class="breadcrumb"><a href="/">OpenedTerminal</a> / Engineering</nav>
+<p class="publication">Published December 31, 2026 · Engineering</p>
+<article id="original-paper">
+
+
+
+
+
+
+
+
+
+
+<h1>The Best Time to Delete Code Is When Nothing Is Shipping</h1>
+<div class="meta">openedterminal.com &nbsp;|&nbsp; December 31, 2026 &nbsp;|&nbsp; Engineering</div>
+<p>The last two weeks of December are the only weeks when nobody wants a feature. The release calendar is empty, the people who approve things are away, and the risk of shipping is higher than the reward. That makes it the most valuable engineering fortnight of the year, and most teams spend it on cleanup tickets that nobody finishes.</p>
+<p>Deletion is the highest-leverage work available in a quiet week. Every line you remove is a line that cannot break, cannot be migrated, cannot be scanned, cannot page anyone, and does not need an owner. The savings compound in a way that new code never does, because new code is a permanent obligation and removed code is a permanent absence.</p>
+<p>Start with certainty, not with courage. Dead exports with no callers. Feature flags that have been fully rolled out for a year. Services with no traffic for ninety days. Scheduled jobs whose output nobody reads. Jobs are the easiest win, because nobody defends them and everybody assumes someone else owns them.</p>
+<p>Use the static tools, but trust the runtime more. An unused-function report will flag code that is called through reflection, a string, or a framework&#8217;s convention. Before deleting, grep the logs for the symbol and the route. Thirty days of silence is evidence, not proof. Delete in a revertible commit, deploy during a quiet window, and watch for a week.</p>
+<p>Feature flags are the largest debt in most codebases and the easiest to measure. Count them. Any flag that has been at one hundred percent for six months is not a decision anymore; it is a branch that still executes and no longer gets tested. Remove the branch, not just the flag. The old path is where bugs survive because nobody looks at them.</p>
+<p>Data is the part that bites. Code deletion is reversible; schema deletion is not. Keep them in separate changes, weeks apart. Drop the code path, leave the column for a quarter, take a backup, then drop the column. Any migration that removes a write path and a column in the same deploy deserves the fear it gets.</p>
+<p>Measure lines removed the way you measure shipping, because it is shipping in reverse. A team that takes forty thousand lines out of a system in a quiet fortnight has done more for reliability than most launches do in a quarter, and the evidence is right there in the diff. Put it in the same channel where you announce features. It changes what people think counts as work.</p>
+<p>The industry rewards addition. Promotions come from launches, roadmaps are written in new capabilities, and nobody gets applause for a smaller system. But every codebase that has survived a decade survived because someone spent the quiet weeks taking things out. December is a gift: no roadmap, no demo, no launch window. Use it to make the system smaller. January you will be too busy to.</p></article>
+<footer><a href="/">OpenedTerminal</a> · <a href="/articles/2026-12-31-the-best-time-to-delete-code-is-when-nothing-is-shipping.html">About Joseph Calitoy</a></footer>
+</main></body></html>
